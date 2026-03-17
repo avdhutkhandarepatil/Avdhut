@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Portfolio</title>
+
+<style>
+
+/* ===== GLOBAL STYLES ===== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f4f4;
+color:#333;
+line-height:1.6;
+}
+
+.container{
+width:85%;
+margin:auto;
+overflow:hidden;
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+background:#111;
+color:white;
+padding:15px 0;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav .container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+}
+
+nav ul li{
+margin-left:20px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-size:16px;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#00adb5;
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero{
+height:90vh;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url("https://picsum.photos/1600/900");
+background-size:cover;
+display:flex;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+.btn{
+padding:12px 30px;
+background:#00adb5;
+border:none;
+color:white;
+font-size:18px;
+cursor:pointer;
+border-radius:5px;
+}
+
+.btn:hover{
+background:#028a90;
+}
+
+/* ===== ABOUT ===== */
+
+#about{
+padding:80px 0;
+background:white;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.about-grid img{
+width:100%;
+border-radius:10px;
+}
+
+.about-grid h2{
+margin-bottom:20px;
+}
+
+/* ===== SKILLS ===== */
+
+#skills{
+padding:80px 0;
+background:#f0f0f0;
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.skill{
+background:white;
+padding:30px;
+text-align:center;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.skill h3{
+margin-bottom:10px;
+}
+
+/* ===== PROJECTS ===== */
+
+#projects{
+padding:80px 0;
+background:white;
+}
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.project{
+background:#fafafa;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.project img{
+width:100%;
+}
+
+.project-content{
+padding:20px;
+}
+
+/* ===== SERVICES ===== */
+
+#services{
+padding:80px 0;
+background:#f0f0f0;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.service{
+background:white;
+padding:30px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* ===== TIMELINE ===== */
+
+#timeline{
+padding:80px 0;
+background:white;
+}
+
+.timeline{
+border-left:4px solid #00adb5;
+padding-left:30px;
+}
+
+.timeline-item{
+margin-bottom:30px;
+}
+
+.timeline-item h3{
+color:#00adb5;
+}
+
+/* ===== TESTIMONIALS ===== */
+
+#testimonials{
+padding:80px 0;
+background:#f0f0f0;
+}
+
+.testimonial{
+background:white;
+padding:30px;
+border-radius:10px;
+margin-bottom:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* ===== BLOG ===== */
+
+#blog{
+padding:80px 0;
+background:white;
+}
+
+.blog-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.blog{
+background:#fafafa;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.blog img{
+width:100%;
+}
+
+.blog-content{
+padding:20px;
+}
+
+/* ===== CONTACT ===== */
+
+#contact{
+padding:80px 0;
+background:#f0f0f0;
+}
+
+.contact-form{
+max-width:600px;
+margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.contact-form button{
+width:100%;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:30px 0;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<div class="container">
+<div class="logo">MyPortfolio</div>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#timeline">Timeline</a></li>
+<li><a href="#blog">Blog</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="container">
+<h1>Hello, I'm Avdhut Khandare</h1>
+<p>Creative Web Developer & Designer</p>
+<button class="btn">View My Work</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container about-grid">
+<img src="https://picsum.photos/500/400">
+<div>
+<h2>About Me</h2>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+Quibusdam, aliquam! Lorem ipsum dolor sit amet consectetur 
+adipisicing elit.</p>
+
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+Consequatur laborum ullam ipsa rem. Lorem ipsum dolor sit
+amet consectetur adipisicing elit.</p>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+<h2 style="text-align:center;margin-bottom:40px;">Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill">
+<h3>HTML</h3>
+<p>Expert level knowledge in semantic HTML.</p>
+</div>
+
+<div class="skill">
+<h3>CSS</h3>
+<p>Responsive design and animations.</p>
+</div>
+
+<div class="skill">
+<h3>JavaScript</h3>
+<p>Dynamic and interactive web apps.</p>
+</div>
+
+<div class="skill">
+<h3>React</h3>
+<p>Modern front-end frameworks.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+<h2 style="text-align:center;margin-bottom:40px;">Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project">
+<img src="https://picsum.photos/400/300">
+<div class="project-content">
+<h3>Portfolio Website</h3>
+<p>Lorem ipsum dolor sit amet.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://picsum.photos/401/300">
+<div class="project-content">
+<h3>E-commerce Website</h3>
+<p>Lorem ipsum dolor sit amet.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://picsum.photos/402/300">
+<div class="project-content">
+<h3>Blog Platform</h3>
+<p>Lorem ipsum dolor sit amet.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+<div class="container">
+<h2 style="text-align:center;margin-bottom:40px;">Services</h2>
+
+<div class="services-grid">
+
+<div class="service">
+<h3>Web Design</h3>
+<p>Modern UI/UX design solutions.</p>
+</div>
+
+<div class="service">
+<h3>Web Development</h3>
+<p>Full stack web development.</p>
+</div>
+
+<div class="service">
+<h3>SEO Optimization</h3>
+<p>Improve search engine ranking.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TIMELINE -->
+
+<section id="timeline">
+<div class="container">
+<h2 style="text-align:center;margin-bottom:40px;">Career Timeline</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>2020</h3>
+<p>Started learning web development.</p>
+</div>
+
+<div class="timeline-item">
+<h3>2022</h3>
+<p>Worked as freelance web developer.</p>
+</div>
+
+<div class="timeline-item">
+<h3>2024</h3>
+<p>Joined a startup as front-end developer.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BLOG -->
+
+<section id="blog">
+<div class="container">
+<h2 style="text-align:center;margin-bottom:40px;">Latest Blog</h2>
+
+<div class="blog-grid">
+
+<div class="blog">
+<img src="https://picsum.photos/403/300">
+<div class="blog-content">
+<h3>How to Learn Web Development</h3>
+<p>Lorem ipsum dolor sit amet.</p>
+</div>
+</div>
+
+<div class="blog">
+<img src="https://picsum.photos/404/300">
+<div class="blog-content">
+<h3>CSS Tips & Tricks</h3>
+<p>Lorem ipsum dolor sit amet.</p>
+</div>
+</div>
+
+<div class="blog">
+<img src="https://picsum.photos/405/300">
+<div class="blog-content">
+<h3>JavaScript Guide</h3>
+<p>Lorem ipsum dolor sit amet.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+<h2 style="text-align:center;margin-bottom:40px;">Contact Me</h2>
+
+<div class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button class="btn">Send Message</button>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<p>© 2026 MyPortfolio | Designed with HTML & CSS</p>
+</footer>
+
+</body>
+</html>
